@@ -54,8 +54,17 @@ function drawSelection(list) {
   const art = vpin.getMedia(list.cursor, "playfield");
 
   if (art.kind === "missing") {
-    // No playfield art: say which table is selected.
-    nameEl.textContent = entry.game.name;
+    // No playfield art: say which table is selected. When the wheel holds every table of a
+    // game, its authors under the name tell them apart.
+    const name = document.createElement("span");
+    name.textContent = entry.game.name;
+    nameEl.replaceChildren(name);
+    if (vpin.expanded && entry.table.authors.length) {
+      const authors = document.createElement("span");
+      authors.className = "authors";
+      authors.textContent = entry.table.authors.join(", ");
+      nameEl.appendChild(authors);
+    }
     nameEl.hidden = false;
     return;
   }
