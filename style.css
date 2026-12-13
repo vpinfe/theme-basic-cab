@@ -37,11 +37,17 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
+  place-content: center;
   margin: 0;
   padding: 0 6vmin;
   text-align: center;
   font-size: 6vmin;
   color: rgba(244, 244, 244, 0.55);
+}
+
+#name > .authors {
+  font-size: 3vmin;
+  color: rgba(244, 244, 244, 0.4);
 }
 
 [hidden] {
